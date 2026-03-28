@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý quán cà phê</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    margin: 20px;
+}
+
+h1 { color: brown; }
+
+table {
+    border-collapse: collapse;
+    width: 60%;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+button {
+    padding: 8px;
+    margin: 5px;
+    background: brown;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>☕ Quản lý quán cà phê</h1>
+
+<h2>📋 Bảng giá</h2>
+<table>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Giá</th>
+<th>Chọn</th>
+</tr>
+</thead>
+<tbody id="menu"></tbody>
+</table>
+
+<h2>➕ Thêm món mới</h2>
+<input type="text" id="name" placeholder="Tên món">
+<input type="number" id="price" placeholder="Giá">
+<button onclick="addItem()">Thêm</button>
+
+<h2>🧾 Hóa đơn</h2>
+<ul id="bill"></ul>
+<h3>Tổng tiền: <span id="total">0</span> VND</h3>
+
+<script>
+let menu = [
+    {name:"Cà phê đen", price:15000},
+    {name:"Cà phê sữa", price:20000},
+    {name:"Bạc xỉu", price:25000},
+    {name:"Cappuccino", price:30000}
+];
+
+let orders = [];
+
+// hiển thị bảng giá
+function renderMenu(){
+    let html="";
+    menu.forEach((item,i)=>{
+        html += `
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.price}</td>
+            <td><button onclick="order(${i})">Chọn</button></td>
+        </tr>
+        `;
+    });
+    document.getElementById("menu").innerHTML = html;
+}
+
+// thêm món mới
+function addItem(){
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+
+    if(name=="" || price==""){
+        alert("Nhập đầy đủ!");
+        return;
+    }
+
+    menu.push({name, price:Number(price)});
+    renderMenu();
+}
+
+// gọi món
+function order(i){
+    orders.push(menu[i]);
+    renderBill();
+}
+
+// hiển thị hóa đơn
+function renderBill(){
+    let html="";
+    let total=0;
+
+    orders.forEach(item=>{
+        html += `<li>${item.name} - ${item.price} VND</li>`;
+        total += item.price;
+    });
+
+    document.getElementById("bill").innerHTML = html;
+    document.getElementById("total").innerText = total;
+}
+
+// chạy ban đầu
+renderMenu();
+</script>
+
+</body>
+</html>
